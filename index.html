@@ -65,19 +65,68 @@ summary{cursor:pointer;font-weight:600}
 details ul{font-size:14px;color:var(--muted)}
 footer{font-size:12px;color:var(--muted);max-width:1120px;margin:0 auto;padding:0 20px 32px}
 @media print{body{background:#fff}.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}select{display:none}section{break-inside:avoid}}
+
+:root{--ink:#281d20;--muted:#655a5c;--line:#e8dfe0;--bg:#f8f5f3;--mc:#98213a;--ga:#a29ba6;--up:#206349;--down:#a1243e;--pro:#34754e}
+body{font-family:system-ui,-apple-system,sans-serif}
+.top{background:radial-gradient(ellipse at 90% 0%,#86233b 0%,transparent 70%),#32121e}
+.top .in{padding-block:44px 32px}
+.top h1{font-size:clamp(34px,6vw,64px);line-height:1.04;letter-spacing:-.035em;max-width:780px;margin-block:12px 16px}
+.top .kicker{color:#ffda79}
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:670px;margin-top:26px;border:1px solid #ffffff36;border-radius:16px;background:#ffffff0e}
+.hero-stat{padding:13px 16px}
+.hero-stat+.hero-stat{border-left:1px solid #ffffff36}
+.hero-stat strong{display:block;font-size:clamp(19px,4vw,33px);line-height:1.2;font-variant-numeric:tabular-nums}
+.hero-stat span{display:block;color:#f9dfdf;font-size:12px;margin-top:3px}
+.jump{background:#fff;border-bottom:1px solid var(--line)}
+.jump div{display:flex;flex-wrap:wrap;gap:4px 18px;max-width:1120px;margin:auto;padding:10px 20px}
+.jump a{padding:6px 0;color:#7c2035;font-size:14px;font-weight:650;text-underline-offset:4px}
+main{padding-top:32px}
+section{margin-bottom:38px}
+h2{font-size:clamp(21px,3vw,29px);line-height:1.2;letter-spacing:-.025em;margin-bottom:8px}
+.card,.tw,details{border-radius:16px;box-shadow:0 6px 18px #30101a08;min-width:0}
+.card{padding:clamp(12px,2vw,22px)}
+.grid2{grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr))}
+.grid4{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.subj{display:block;width:100%;background:#fff;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.subj:hover,.subj[aria-pressed="true"]{background:#fdf1f3;border-color:#b2334f}
+.subj .lab{color:#7c2035}
+.subj .big{font:bold 37px/1.15 system-ui;letter-spacing:-.06em;margin-block:4px}
+.subj span{display:block}
+.subj .sub span{display:inline}
+.subject-bars{display:grid!important;gap:4px;margin:10px 0}
+.subject-bars span{height:4px;border-radius:6px}
+.list li{flex-wrap:wrap;column-gap:14px;row-gap:2px}
+.cat{font-weight:600}.val{font-weight:650}
+.chart{overflow-x:auto}
+.inval{pointer-events:none}
+select{color:var(--ink);border-color:#baa8ac}
+.table-controls{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 10px}
+.table-controls label{font-size:14px;font-weight:650}
+#result-count{color:var(--muted);font-size:14px}
+.tw:focus-visible,:focus-visible{outline:3px solid #9b2850;outline-offset:3px}
+th{background:#f4e9eb;color:#52313b}
+tbody tr:nth-child(even){background:#fbf7f7}
+tbody tr:hover{background:#f6ebee}
+td:nth-child(9),td:nth-child(10),td:nth-child(11){font-weight:700}
+@media(max-width:520px){.top .in{padding:32px 14px 24px}main,.jump div{padding-inline:14px}.hero-stat{padding-inline:9px}.jump div{gap:0 14px}}
+@media print{.jump,.table-controls{display:none}.card,.tw,details{box-shadow:none}.top{background:#32121e}}
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
   <div class="kicker">McIntosh County Schools · Buccaneers</div>
   <h1>2025-26 Georgia Milestones Results</h1>
-  <p id="lede">Loading results…</p>
+  <p id="lede">Spring 2026 end-of-grade and full-year end-of-course results.</p>
+  <div class="hero-stats" id="hero-stats" aria-label="Overall proficiency comparison"></div>
 </div></header>
 
+<nav class="jump" aria-label="Dashboard sections"><div>
+  <a href="#subjects">Overview</a><a href="#observations">Observations &amp; next steps</a><a href="#by-test">Grade &amp; course results</a><a href="#growth">Growth</a><a href="#reading">Reading</a><a href="#all">Full results</a>
+</div></nav>
 <main>
 <section id="subjects">
   <h2>Proficient or above by subject</h2>
-  <p class="note">Each card combines every test in that subject. The Georgia figure is weighted to McIntosh's own mix of grades and courses, so the comparison is like for like.</p>
+  <p class="note">Each card combines every test in that subject. The Georgia figure is weighted to McIntosh's own mix of grades and courses, so the comparison is like for like. Select a subject card to explore its grades and courses.</p>
   <div class="grid4" id="cards"></div>
 </section>
 
@@ -110,6 +159,7 @@ footer{font-size:12px;color:var(--muted);max-width:1120px;margin:0 auto;padding:
 </section>
 
 <section id="spots">
+  <h2>Performance highlights</h2>
   <div class="grid2">
     <div class="card"><h3>Above Georgia</h3><ul class="list" id="above"></ul>
       <h3 style="margin-top:16px">Growing faster than similar students statewide</h3><ul class="list" id="gup"></ul></div>
@@ -126,7 +176,8 @@ footer{font-size:12px;color:var(--muted);max-width:1120px;margin:0 auto;padding:
 
 <section id="by-test">
   <h2>Results by grade and course</h2>
-  <select id="subj" aria-label="Subject">
+  <label for="subj">Chart subject</label>
+  <select id="subj">
     <option value="ELA">English language arts</option><option value="Math">Mathematics</option>
     <option value="Science">Science</option><option value="Social Studies">Social studies</option>
   </select>
@@ -158,7 +209,12 @@ footer{font-size:12px;color:var(--muted);max-width:1120px;margin:0 auto;padding:
 <section id="all">
   <h2>All results</h2>
   <p class="note">Achievement levels are percentages of students tested. State rank is McIntosh's place among Georgia school systems (including state charter schools) reporting that test, 1 being highest.</p>
-  <div class="tw"><table>
+  <div class="table-controls">
+    <label for="table-subj">Filter by subject</label>
+    <select id="table-subj"><option value="All">All subjects</option><option value="ELA">English language arts</option><option value="Math">Mathematics</option><option value="Science">Science</option><option value="Social Studies">Social studies</option></select>
+    <span id="result-count" role="status"></span>
+  </div>
+  <div class="tw" tabindex="0" role="region" aria-label="Scrollable results table"><table>
     <thead><tr><th>Subject</th><th>Test</th><th>School</th><th>Tested</th><th>Beginning</th><th>Developing</th><th>Proficient</th><th>Distinguished</th><th>Proficient+</th><th>Georgia</th><th>Gap</th><th>Reading on level</th><th>Median SGP</th><th>State rank</th></tr></thead>
     <tbody id="tbody"></tbody>
   </table></div>
@@ -205,19 +261,43 @@ function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className
 // header + cards
 (function(){
   const a = summary('All');
-  const lede = document.getElementById('lede'); lede.replaceChildren();
-  lede.append('Across all ', a.tests, ' tested grades and courses, ');
-  lede.append(el('b',null,fmt(a.mc,'pct')));
-  lede.append(' of McIntosh tests scored Proficient or Distinguished, compared with ');
-  lede.append(el('b',null,fmt(a.ga,'pct')));
-  lede.append(' statewide for the same grades and courses. Spring 2026 EOG (grades 3-8, Todd Grant and McIntosh County Middle) and full-year EOC (McIntosh County Academy).');
+  const stats = document.getElementById('hero-stats');
+  const overall = [
+    [fmt(a.mc,'pct'),'McIntosh proficient or above'],
+    [fmt(a.ga,'pct'),'Georgia comparison'],
+    [fmt(a.gap,'pts'),'District–state gap']
+  ];
+  overall.forEach(([value,label])=>{
+    const stat=el('div','hero-stat');
+    stat.append(el('strong',null,value),el('span',null,label));
+    stats.append(stat);
+  });
   const subs=[['ELA','English language arts','grades 3-8 and Lit & Comp II'],['Math','Mathematics','grades 3-8 and Algebra C&C'],['Science','Science','grades 5, 8 and Biology'],['Social Studies','Social studies','grade 8 and US History']];
   const box=document.getElementById('cards');
   subs.forEach(([k,label,desc])=>{
-    const s=summary(k); const c=el('div','card subj');
-    c.append(el('div','lab',label), el('div','big',fmt(s.mc,'pct')));
-    const sub=el('div','sub'); sub.append('Georgia '+fmt(s.ga,'pct')+' · '); sub.append(el('span',s.gap>=0?'pos':'neg',fmt(s.gap,'pts')));
-    c.append(sub, el('div','sub',fmt(s.tested,'int')+' students, '+desc));
+    const s=summary(k); const c=el('button','card subj');
+    c.type='button';
+    c.dataset.subject=k;
+    c.setAttribute('aria-controls','by-test');
+    c.setAttribute('aria-pressed',String(k===document.getElementById('subj').value));
+    c.append(el('span','lab',label), el('span','big',fmt(s.mc,'pct')));
+    const bars=el('span','subject-bars');
+    bars.setAttribute('aria-hidden','true');
+    [[s.mc,'--mc'],[s.ga,'--ga']].forEach(([rate,color])=>{
+      const bar=el('span');
+      bar.style.width=rate+'%';
+      bar.style.background=css(color);
+      bars.append(bar);
+    });
+    c.append(bars);
+    const sub=el('span','sub'); sub.append('Georgia '+fmt(s.ga,'pct')+' · '); sub.append(el('span',s.gap>=0?'pos':'neg',fmt(s.gap,'pts')));
+    c.append(sub, el('span','sub',fmt(s.tested,'int')+' tests taken · '+desc));
+    c.addEventListener('click',()=>{
+      const select=document.getElementById('subj');
+      select.value=k;
+      select.dispatchEvent(new Event('change'));
+      select.focus();
+    });
     box.append(c);
   });
 })();
@@ -238,7 +318,7 @@ function item(ul,r,parts){
 // generic horizontal bars
 function hbar(box,o){
   box.replaceChildren();
-  const W=Math.max(260,box.clientWidth||320);
+  const W=Math.max(o.signed?330:260,box.clientWidth||320);
   const svg=d3.select(box).append('svg').attr('width',W).attr('role','img').attr('aria-label',o.aria);
   const meas=svg.append('g'); let lw=0;
   o.rows.forEach(r=>{const t=meas.append('text').attr('class','cat').text(o.cat(r));lw=Math.max(lw,t.node().getComputedTextLength()||o.cat(r).length*6.5);});
@@ -298,7 +378,7 @@ function stack(box,list){
 function drawAll(){
   const s=sortRows(rows);
   const lo=d3.min(s,r=>r.gap), hi=d3.max(s,r=>r.gap);
-  hbar(document.getElementById('c-gap'),{rows:s,aria:'Gap to Georgia by test',cat:r=>r.subject+' · '+short(r),series:[{field:'gap',label:'Gap to Georgia'}],signed:true,
+  hbar(document.getElementById('c-gap'),{rows:s,aria:'Gap to Georgia by test',cat:r=>(r.subject==='Social Studies'?'Soc. Studies':r.subject)+' · '+short(r),series:[{field:'gap',label:'Gap to Georgia'}],signed:true,
     domain:[Math.min(-5,lo)*1.05,Math.max(5,hi)*1.15],color:(r,v)=>v>=0?css('--up'):css('--down'),fmt:v=>fmt(v,'pts'),tick:d=>(d>0?'+':'')+d,rightPad:64});
   const subj=document.getElementById('subj').value, sub=s.filter(r=>r.subject===subj);
   hbar(document.getElementById('c-compare'),{rows:sub,aria:'McIntosh vs Georgia proficient or above, '+subj,cat:r=>r.test,domain:[0,100],tick:d=>d+'%',
@@ -309,13 +389,24 @@ function drawAll(){
   hbar(document.getElementById('c-reading'),{rows:s.filter(r=>r.subject==='ELA'),aria:'Reading on grade level vs ELA proficiency',cat:r=>r.test,domain:[0,100],tick:d=>d+'%',
     series:[{field:'reading_gl',label:'McIntosh reading on grade level',color:css('--gold')},{field:'ga_reading_gl',label:'Georgia reading on grade level',color:css('--ga')},{field:'prof_plus',label:'McIntosh ELA proficient or above',color:css('--mc')}]});
 }
-(function(){
+function drawTable(){
   const tb=document.getElementById('tbody');
+  const subject=document.getElementById('table-subj').value;
+  const visible=sortRows(rows).filter(r=>subject==='All'||r.subject===subject);
+  tb.replaceChildren();
+  document.getElementById('result-count').textContent=visible.length+' of '+rows.length+' results';
   const cols=[['subject'],['test'],['school'],['tested','int'],['beginning','pct'],['developing','pct'],['proficient','pct'],['distinguished','pct'],['prof_plus','pct'],['ga_prof_plus','pct'],['gap','pts'],['reading_gl','pct'],['sgp_median'],['state_rank','rank']];
-  sortRows(rows).forEach(r=>{const tr=el('tr');cols.forEach(([k,f])=>{const v=r[k];const td=el('td',f==='pts'?(v>0?'pos':v<0?'neg':''):null,
+  visible.forEach(r=>{const tr=el('tr');cols.forEach(([k,f])=>{const v=r[k];const td=el('td',f==='pts'?(v>0?'pos':v<0?'neg':''):null,
     f==='rank'?v+' of '+r.systems_reporting:(f?fmt(v,f):(v==null?'—':String(v))));tr.append(td);});tb.append(tr);});
-})();
-document.getElementById('subj').addEventListener('change',drawAll);
+}
+document.getElementById('table-subj').addEventListener('change',drawTable);
+document.getElementById('subj').addEventListener('change',event=>{
+  document.querySelectorAll('.subj').forEach(card=>{
+    card.setAttribute('aria-pressed',String(card.dataset.subject===event.target.value));
+  });
+  drawAll();
+});
+drawTable();
 let rt; window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(drawAll,150);});
 drawAll();
 </script>
