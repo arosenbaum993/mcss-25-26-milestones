@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>McIntosh County 2025-26 Georgia Milestones</title>
+<script src="vendor/d3.min.js"></script>
+<style>
+:root{
+  --ink:#1a1a1a;--muted:#5f5f5f;--line:#e3e1dc;--panel:#ffffff;--bg:#f7f6f3;
+  --mc:#a6192e;--ga:#b9b7b1;--gold:#d9a400;--black:#111;
+  --up:#2e7d32;--down:#a6192e;
+  --beg:#a6192e;--dev:#e3b23c;--pro:#5b9a52;--dis:#1f5f3b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.top{background:var(--black);color:#fff;border-bottom:4px solid var(--gold)}
+.top .in{max-width:1120px;margin:0 auto;padding:28px 20px 24px}
+.top .kicker{color:var(--gold);font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.top h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(26px,4vw,38px);margin:6px 0 10px;line-height:1.15}
+.top p{margin:0;max-width:780px;color:#e8e8e8}
+.top b{color:#fff;font-weight:600}
+main{max-width:1120px;margin:0 auto;padding:24px 20px 48px}
+section{margin:0 0 40px}
+h2{font-size:21px;font-weight:600;margin:0 0 6px}
+h3{font-size:16px;font-weight:600;margin:0 0 10px}
+.note{font-size:14px;color:var(--muted);margin:0 0 14px;max-width:800px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card .lab{font-size:13px;color:var(--muted)}
+.card .big{font-family:Georgia,serif;font-size:36px;line-height:1.15;font-variant-numeric:tabular-nums}
+.card .sub{font-size:13px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
+.card.subj{border-top:4px solid var(--mc)}
+.pos{color:var(--up);font-weight:600}.neg{color:var(--down);font-weight:600}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:15px;font-variant-numeric:tabular-nums}
+.list li:first-child{border-top:0}
+.list .r{color:var(--muted);text-align:right;white-space:nowrap}
+.bul{margin:0;padding-left:1.25em}
+.bul li{margin:0 0 10px}
+.bul li::marker{color:var(--mc)}
+.steps li::marker{color:var(--gold);font-weight:700}
+.bul b{font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin:0 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:11px;height:11px;border-radius:2px;display:inline-block}
+.chart{position:relative;width:100%;min-height:120px}
+.chart svg{display:block;overflow:visible}
+.cat{font-size:12px;fill:var(--ink)}
+.tick{font-size:11px;fill:var(--muted)}
+.val{font-size:11px;fill:var(--ink);font-variant-numeric:tabular-nums}
+.inval{font-size:10px;fill:#fff;font-weight:600}
+.inval.dark{fill:#1a1a1a}
+.gl{stroke:#ecebe7}.zero{stroke:#9a978f}.ref{stroke:#6b6860;stroke-dasharray:4 3;stroke-width:1.5}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);border-radius:6px;padding:6px 9px;font-size:12px;white-space:nowrap;z-index:5}
+select{font:inherit;font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;margin-bottom:12px}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{background:#faf9f6;color:var(--muted);font-weight:600}
+th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+summary{cursor:pointer;font-weight:600}
+details ul{font-size:14px;color:var(--muted)}
+footer{font-size:12px;color:var(--muted);max-width:1120px;margin:0 auto;padding:0 20px 32px}
+@media print{body{background:#fff}.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}select{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="kicker">McIntosh County Schools · Buccaneers</div>
+  <h1>2025-26 Georgia Milestones Results</h1>
+  <p id="lede">Loading results…</p>
+</div></header>
+
+<main>
+<section id="subjects">
+  <h2>Proficient or above by subject</h2>
+  <p class="note">Each card combines every test in that subject. The Georgia figure is weighted to McIntosh's own mix of grades and courses, so the comparison is like for like.</p>
+  <div class="grid4" id="cards"></div>
+</section>
+
+<section id="observations">
+  <div class="grid2">
+    <div class="card">
+      <h2>Observations</h2>
+      <ul class="bul">
+        <li><b>Middle school and MCA students are growing faster than similar students statewide in ELA.</b> Median growth percentiles were 53, 56 and 57 in grades 6-8 and 56 in Lit &amp; Comp II, all above the state median of 50. Grade 6 ELA (52.1%) and Lit &amp; Comp II (51.7%) both finished above Georgia.</li>
+        <li><b>Grade 6 math is the district's strongest result.</b> 51.5% scored proficient or above vs. 40.8% statewide, with a median growth percentile of 66, ranking 39th of 219 Georgia school systems.</li>
+        <li><b>Math is the largest gap everywhere except grade 6.</b> Grade 8 math trails Georgia by 24.1 points (22.3% vs. 46.4%) and grade 5 by 22.8 points (21.3% vs. 44.1%). Growth in grades 7 and 8 math was below the state median (40 and 37).</li>
+        <li><b>Todd Grant trails Georgia on every test, and growth is below the state median.</b> Median growth was 42.5 and 39 in ELA and 42.5 and 43 in math for grades 4 and 5, so students are falling further behind rather than catching up.</li>
+        <li><b>Reading is the barrier in the early grades.</b> In grade 3, 32.0% of students scored Beginning in ELA (Georgia 23.3%), and 55.2% read on grade level (Georgia 64.5%).</li>
+        <li><b>In grades 7-10, students read well but lose points in writing and language.</b> 84.9% of 7th graders read on grade level (Georgia 72.1%), yet only 40.9% were proficient in ELA. Grade 8 (80.2% vs. 46.5%) and Lit &amp; Comp II (82.0% vs. 51.7%) show the same pattern.</li>
+        <li><b>Science and social studies trail the state except US History.</b> US History finished within a point of Georgia (37.9% vs. 38.6%). Grade 5 science (30.6% vs. 44.2%) and grade 8 social studies (27.5% vs. 40.2%) show the widest gaps.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Next steps</h2>
+      <ol class="bul steps">
+        <li><b>Todd Grant: strengthen foundational reading in K-3.</b> Use universal screener data to form Tier 1 small groups, and make growth (a median growth percentile of 50 or higher) a 2026-27 target for grades 4 and 5 alongside proficiency.</li>
+        <li><b>Math: learn from grade 6.</b> Document what grade 6 math did (pacing, practice routines, intervention) and bring those teachers into planning with grades 5, 7 and 8. Review grade 8 and Algebra C&amp;C pacing against the domains students missed.</li>
+        <li><b>Grades 6-12 ELA: make writing the focus.</b> Build daily sentence and paragraph work into every unit, assign Milestones-style constructed and extended responses regularly, and score student writing against the rubric in monthly PLCs.</li>
+        <li><b>Target the Developing students in every grade.</b> Pull the lists of Developing students closest to the Proficient cut and plan targeted support. This is the fastest way to move the proficiency rate.</li>
+        <li><b>Science and social studies: read and write in the content.</b> Add content-area reading and short written responses to grade 5 science, grade 8 social studies and Biology units.</li>
+        <li><b>Treat 2025-26 ELA as the baseline.</b> The ELA scale is new, so set 2026-27 targets from these numbers and check progress at mid-year benchmarks.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="spots">
+  <div class="grid2">
+    <div class="card"><h3>Above Georgia</h3><ul class="list" id="above"></ul>
+      <h3 style="margin-top:16px">Growing faster than similar students statewide</h3><ul class="list" id="gup"></ul></div>
+    <div class="card"><h3>Largest gaps to Georgia</h3><ul class="list" id="gaps"></ul>
+      <h3 style="margin-top:16px">Growing slower than similar students statewide</h3><ul class="list" id="gdown"></ul></div>
+  </div>
+</section>
+
+<section id="gap-chart">
+  <h2>Gap to Georgia on every test</h2>
+  <p class="note">Percentage points between McIntosh's proficient-or-above rate and the state's rate for the same test. Bars to the right are above Georgia.</p>
+  <div class="card"><div class="chart" id="c-gap"></div></div>
+</section>
+
+<section id="by-test">
+  <h2>Results by grade and course</h2>
+  <select id="subj" aria-label="Subject">
+    <option value="ELA">English language arts</option><option value="Math">Mathematics</option>
+    <option value="Science">Science</option><option value="Social Studies">Social studies</option>
+  </select>
+  <div class="grid2">
+    <div class="card"><h3>Proficient or above vs. Georgia</h3>
+      <div class="legend"><span><i class="sw" style="background:var(--mc)"></i>McIntosh</span><span><i class="sw" style="background:var(--ga)"></i>Georgia</span></div>
+      <div class="chart" id="c-compare"></div></div>
+    <div class="card"><h3>Achievement levels</h3>
+      <div class="legend"><span><i class="sw" style="background:var(--beg)"></i>Beginning</span><span><i class="sw" style="background:var(--dev)"></i>Developing</span><span><i class="sw" style="background:var(--pro)"></i>Proficient</span><span><i class="sw" style="background:var(--dis)"></i>Distinguished</span></div>
+      <div class="chart" id="c-levels"></div></div>
+  </div>
+</section>
+
+<section id="growth">
+  <h2>Growth: median student growth percentile</h2>
+  <p class="note">How much McIntosh students grew compared with Georgia students who started at the same score. 50 is the state median. Grade 3 has no prior score, and Algebra, Biology, US History, science and social studies carry no growth score.</p>
+  <div class="card"><div class="chart" id="c-growth"></div></div>
+</section>
+
+<section id="reading">
+  <h2>Reading on grade level vs. overall ELA proficiency</h2>
+  <p class="note">Reading status counts students whose Lexile reaches the bottom of their grade's college-and-career range. ELA proficiency also includes writing and language, so a wide gap between the red and gold bars points to writing and language.</p>
+  <div class="card">
+    <div class="legend"><span><i class="sw" style="background:var(--gold)"></i>McIntosh reading on grade level</span><span><i class="sw" style="background:var(--ga)"></i>Georgia reading on grade level</span><span><i class="sw" style="background:var(--mc)"></i>McIntosh ELA proficient or above</span></div>
+    <div class="chart" id="c-reading"></div>
+  </div>
+</section>
+
+<section id="all">
+  <h2>All results</h2>
+  <p class="note">Achievement levels are percentages of students tested. State rank is McIntosh's place among Georgia school systems (including state charter schools) reporting that test, 1 being highest.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Subject</th><th>Test</th><th>School</th><th>Tested</th><th>Beginning</th><th>Developing</th><th>Proficient</th><th>Distinguished</th><th>Proficient+</th><th>Georgia</th><th>Gap</th><th>Reading on level</th><th>Median SGP</th><th>State rank</th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table></div>
+</section>
+
+<details>
+  <summary>How to read these numbers</summary>
+  <ul>
+    <li>Proficient or above is the share of students scoring Proficient Learner or Distinguished Learner.</li>
+    <li>Subject and overall rates weight each test by the number of McIntosh students tested. The Georgia comparison applies the state's rate for each test to McIntosh's tested counts.</li>
+    <li>2025-26 was the first year of the revised ELA standards and a new ELA reporting scale. GaDOE says ELA results are not comparable to earlier years, so treat this year as the baseline.</li>
+    <li>Each grade has roughly 60 to 125 students, so three or four students move a rate by about three to four points.</li>
+    <li>Grades 6, 7 and 8 are different groups of students. Read differences between grades as different cohorts, not a trend.</li>
+    <li>EOC results cover the full year (Winter and Spring for Lit &amp; Comp II; Fall, Winter and Spring for the others). The district Algebra C&amp;C row includes one middle school tester; Algebra growth scores were not reported because only three students received one.</li>
+    <li>Georgia's grade 8 science rate excludes students who took the HS Physical Science test instead.</li>
+  </ul>
+</details>
+</main>
+<footer>Source: GaDOE Georgia Milestones 2025-26 system- and state-level EOG and EOC reports (released December 4, 2026). Data file: <a href="data/results.json">data/results.json</a> · build script: <a href="scripts/build_results.py">scripts/build_results.py</a>.</footer>
+
+<script>
+const DATA = {"rows": [{"key": "ELA Grade 3", "subject": "ELA", "test": "Grade 3", "band": "EOG", "order": 3, "school": "Todd Grant Elementary", "tested": 125, "beginning": 32.0, "developing": 30.4, "proficient": 32.8, "distinguished": 4.8, "prof_plus": 37.6, "ga_prof_plus": 48.5, "ga_beginning": 23.3, "mean_scale": 659.6, "ga_mean_scale": 677.0, "reading_gl": 55.2, "ga_reading_gl": 64.5, "sgp_median": null, "sgp_low": null, "sgp_typical": null, "sgp_high": null, "state_rank": 166, "systems_reporting": 221, "gap": -10.9}, {"key": "Math Grade 3", "subject": "Math", "test": "Grade 3", "band": "EOG", "order": 3, "school": "Todd Grant Elementary", "tested": 125, "beginning": 16.8, "developing": 44.8, "proficient": 31.2, "distinguished": 7.2, "prof_plus": 38.4, "ga_prof_plus": 48.3, "ga_beginning": 16.1, "mean_scale": 515.5, "ga_mean_scale": 525.4, "reading_gl": null, "ga_reading_gl": null, "sgp_median": null, "sgp_low": null, "sgp_typical": null, "sgp_high": null, "state_rank": 149, "systems_reporting": 221, "gap": -9.9}, {"key": "ELA Grade 4", "subject": "ELA", "test": "Grade 4", "band": "EOG", "order": 4, "school": "Todd Grant Elementary", "tested": 99, "beginning": 15.2, "developing": 42.4, "proficient": 34.3, "distinguished": 8.1, "prof_plus": 42.4, "ga_prof_plus": 53.1, "ga_beginning": 19.5, "mean_scale": 673.9, "ga_mean_scale": 682.6, "reading_gl": 52.5, "ga_reading_gl": 57.9, "sgp_median": 42.5, "sgp_low": 42.4, "sgp_typical": 28.3, "sgp_high": 29.3, "state_rank": 154, "systems_reporting": 218, "gap": -10.7}, {"key": "Math Grade 4", "subject": "Math", "test": "Grade 4", "band": "EOG", "order": 4, "school": "Todd Grant Elementary", "tested": 100, "beginning": 15.0, "developing": 47.0, "proficient": 33.0, "distinguished": 5.0, "prof_plus": 38.0, "ga_prof_plus": 50.1, "ga_beginning": 16.7, "mean_scale": 512.3, "ga_mean_scale": 528.6, "reading_gl": null, "ga_reading_gl": null, "sgp_median": 42.5, "sgp_low": 40.2, "sgp_typical": 37.0, "sgp_high": 22.8, "state_rank": 152, "systems_reporting": 218, "gap": -12.1}, {"key": "ELA Grade 5", "subject": "ELA", "test": "Grade 5", "band": "EOG", "order": 5, "school": "Todd Grant Elementary", "tested": 108, "beginning": 22.2, "developing": 39.8, "proficient": 28.7, "distinguished": 9.3, "prof_plus": 38.0, "ga_prof_plus": 52.7, "ga_beginning": 15.9, "mean_scale": 661.9, "ga_mean_scale": 677.0, "reading_gl": 64.8, "ga_reading_gl": 72.5, "sgp_median": 39.0, "sgp_low": 44.8, "sgp_typical": 32.4, "sgp_high": 22.9, "state_rank": 166, "systems_reporting": 218, "gap": -14.7}, {"key": "Math Grade 5", "subject": "Math", "test": "Grade 5", "band": "EOG", "order": 5, "school": "Todd Grant Elementary", "tested": 108, "beginning": 38.9, "developing": 39.8, "proficient": 15.7, "distinguished": 5.6, "prof_plus": 21.3, "ga_prof_plus": 44.1, "ga_beginning": 25.0, "mean_scale": 494.9, "ga_mean_scale": 519.4, "reading_gl": null, "ga_reading_gl": null, "sgp_median": 43.0, "sgp_low": 39.0, "sgp_typical": 36.2, "sgp_high": 24.8, "state_rank": 189, "systems_reporting": 217, "gap": -22.8}, {"key": "Science Grade 5", "subject": "Science", "test": "Grade 5", "band": "EOG", "order": 5, "school": "Todd Grant Elementary", "tested": 108, "beginning": 41.7, "developing": 27.8, "proficient": 25.0, "distinguished": 5.6, "prof_plus": 30.6, "ga_prof_plus": 44.2, "ga_beginning": 31.3, "mean_scale": 495.0, "ga_mean_scale": 516.2, "reading_gl": null, "ga_reading_gl": null, "sgp_median": null, "sgp_low": null, "sgp_typical": null, "sgp_high": null, "state_rank": 169, "systems_reporting": 217, "gap": -13.6}, {"key": "ELA Grade 6", "subject": "ELA", "test": "Grade 6", "band": "EOG", "order": 6, "school": "McIntosh County Middle", "tested": 96, "beginning": 8.3, "developing": 39.6, "proficient": 44.8, "distinguished": 7.3, "prof_plus": 52.1, "ga_prof_plus": 48.8, "ga_beginning": 14.4, "mean_scale": 675.0, "ga_mean_scale": 673.7, "reading_gl": 65.6, "ga_reading_gl": 58.2, "sgp_median": 53.0, "sgp_low": 29.2, "sgp_typical": 34.8, "sgp_high": 36.0, "state_rank": 68, "systems_reporting": 220, "gap": 3.3}, {"key": "Math Grade 6", "subject": "Math", "test": "Grade 6", "band": "EOG", "order": 6, "school": "McIntosh County Middle", "tested": 97, "beginning": 18.6, "developing": 29.9, "proficient": 41.2, "distinguished": 10.3, "prof_plus": 51.5, "ga_prof_plus": 40.8, "ga_beginning": 23.7, "mean_scale": 522.6, "ga_mean_scale": 517.4, "reading_gl": null, "ga_reading_gl": null, "sgp_median": 66.0, "sgp_low": 20.2, "sgp_typical": 25.8, "sgp_high": 53.9, "state_rank": 39, "systems_reporting": 219, "gap": 10.7}, {"key": "ELA Grade 7", "subject": "ELA", "test": "Grade 7", "band": "EOG", "order": 7, "school": "McIntosh County Middle", "tested": 93, "beginning": 5.4, "developing": 53.8, "proficient": 36.6, "distinguished": 4.3, "prof_plus": 40.9, "ga_prof_plus": 47.9, "ga_beginning": 16.2, "mean_scale": 669.2, "ga_mean_scale": 672.3, "reading_gl": 84.9, "ga_reading_gl": 72.1, "sgp_median": 56.0, "sgp_low": 23.9, "sgp_typical": 34.8, "sgp_high": 41.3, "state_rank": 116, "systems_reporting": 214, "gap": -7.0}, {"key": "Math Grade 7", "subject": "Math", "test": "Grade 7", "band": "EOG", "order": 7, "school": "McIntosh County Middle", "tested": 93, "beginning": 19.4, "developing": 46.2, "proficient": 29.0, "distinguished": 5.4, "prof_plus": 34.4, "ga_prof_plus": 42.1, "ga_beginning": 22.9, "mean_scale": 508.2, "ga_mean_scale": 523.8, "reading_gl": null, "ga_reading_gl": null, "sgp_median": 40.0, "sgp_low": 42.4, "sgp_typical": 37.0, "sgp_high": 20.7, "state_rank": 115, "systems_reporting": 214, "gap": -7.7}, {"key": "ELA Grade 8", "subject": "ELA", "test": "Grade 8", "band": "EOG", "order": 8, "school": "McIntosh County Middle", "tested": 101, "beginning": 7.9, "developing": 45.5, "proficient": 38.6, "distinguished": 7.9, "prof_plus": 46.5, "ga_prof_plus": 50.6, "ga_beginning": 13.5, "mean_scale": 673.9, "ga_mean_scale": 674.8, "reading_gl": 80.2, "ga_reading_gl": 72.6, "sgp_median": 57.0, "sgp_low": 21.4, "sgp_typical": 36.7, "sgp_high": 41.8, "state_rank": 111, "systems_reporting": 213, "gap": -4.1}, {"key": "Math Grade 8", "subject": "Math", "test": "Grade 8", "band": "EOG", "order": 8, "school": "McIntosh County Middle", "tested": 103, "beginning": 23.3, "developing": 54.4, "proficient": 18.4, "distinguished": 3.9, "prof_plus": 22.3, "ga_prof_plus": 46.4, "ga_beginning": 20.7, "mean_scale": 500.8, "ga_mean_scale": 528.3, "reading_gl": null, "ga_reading_gl": null, "sgp_median": 37.0, "sgp_low": 43.4, "sgp_typical": 36.4, "sgp_high": 20.2, "state_rank": 184, "systems_reporting": 212, "gap": -24.1}, {"key": "Science Grade 8", "subject": "Science", "test": "Grade 8", "band": "EOG", "order": 8, "school": "McIntosh County Middle", "tested": 102, "beginning": 37.3, "developing": 40.2, "proficient": 18.6, "distinguished": 3.9, "prof_plus": 22.5, "ga_prof_plus": 29.7, "ga_beginning": 43.4, "mean_scale": 491.6, "ga_mean_scale": 493.6, "reading_gl": null, "ga_reading_gl": null, "sgp_median": null, "sgp_low": null, "sgp_typical": null, "sgp_high": null, "state_rank": 126, "systems_reporting": 205, "gap": -7.2}, {"key": "Social Studies Grade 8", "subject": "Social Studies", "test": "Grade 8", "band": "EOG", "order": 8, "school": "McIntosh County Middle", "tested": 102, "beginning": 22.5, "developing": 50.0, "proficient": 25.5, "distinguished": 2.0, "prof_plus": 27.5, "ga_prof_plus": 40.2, "ga_beginning": 22.5, "mean_scale": 501.1, "ga_mean_scale": 514.3, "reading_gl": null, "ga_reading_gl": null, "sgp_median": null, "sgp_low": null, "sgp_typical": null, "sgp_high": null, "state_rank": 125, "systems_reporting": 212, "gap": -12.7}, {"key": "ELA Lit & Comp II", "subject": "ELA", "test": "Lit & Comp II", "band": "EOC", "order": 9, "school": "McIntosh County Academy", "tested": 89, "beginning": 7.9, "developing": 40.4, "proficient": 38.2, "distinguished": 13.5, "prof_plus": 51.7, "ga_prof_plus": 46.4, "ga_beginning": 13.6, "mean_scale": 675.8, "ga_mean_scale": 670.4, "reading_gl": 82.0, "ga_reading_gl": 75.8, "sgp_median": 56.0, "sgp_low": 29.4, "sgp_typical": 37.6, "sgp_high": 32.9, "state_rank": 47, "systems_reporting": 195, "gap": 5.3}, {"key": "Math Algebra C&C", "subject": "Math", "test": "Algebra C&C", "band": "EOC", "order": 9, "school": "McIntosh County Academy", "tested": 68, "beginning": 26.5, "developing": 41.2, "proficient": 29.4, "distinguished": 2.9, "prof_plus": 32.4, "ga_prof_plus": 48.0, "ga_beginning": 26.0, "mean_scale": 503.8, "ga_mean_scale": 528.3, "reading_gl": null, "ga_reading_gl": null, "sgp_median": null, "sgp_low": null, "sgp_typical": null, "sgp_high": null, "state_rank": 133, "systems_reporting": 201, "gap": -15.6}, {"key": "Science Biology", "subject": "Science", "test": "Biology", "band": "EOC", "order": 9, "school": "McIntosh County Academy", "tested": 84, "beginning": 32.1, "developing": 34.5, "proficient": 29.8, "distinguished": 3.6, "prof_plus": 33.3, "ga_prof_plus": 47.2, "ga_beginning": 28.1, "mean_scale": 509.6, "ga_mean_scale": 526.7, "reading_gl": null, "ga_reading_gl": null, "sgp_median": null, "sgp_low": null, "sgp_typical": null, "sgp_high": null, "state_rank": 132, "systems_reporting": 194, "gap": -13.9}, {"key": "Social Studies US History", "subject": "Social Studies", "test": "US History", "band": "EOC", "order": 9, "school": "McIntosh County Academy", "tested": 58, "beginning": 32.8, "developing": 29.3, "proficient": 32.8, "distinguished": 5.2, "prof_plus": 37.9, "ga_prof_plus": 38.6, "ga_beginning": 31.5, "mean_scale": 506.4, "ga_mean_scale": 511.2, "reading_gl": null, "ga_reading_gl": null, "sgp_median": null, "sgp_low": null, "sgp_typical": null, "sgp_high": null, "state_rank": 78, "systems_reporting": 194, "gap": -0.7}]};
+const rows = DATA.rows;
+const ORDER = {'ELA':0,'Math':1,'Science':2,'Social Studies':3};
+const sortRows = a => a.slice().sort((x,y)=>(ORDER[x.subject]-ORDER[y.subject])||(x.order-y.order));
+const fmt = (v,f) => {
+  if (v===null||v===undefined) return '—';
+  if (f==='pct') return v.toFixed(1)+'%';
+  if (f==='pts') return (v>0?'+':'')+v.toFixed(1)+' pts';
+  if (f==='int') return d3.format(',')(v);
+  return String(v);
+};
+const short = r => r.test.replace('Grade ','Gr ');
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+function summary(subject){
+  const r = rows.filter(x=>subject==='All'||x.subject===subject);
+  const n = d3.sum(r,x=>x.tested);
+  const mc = d3.sum(r,x=>x.tested*x.prof_plus)/n, ga = d3.sum(r,x=>x.tested*x.ga_prof_plus)/n;
+  return {tests:r.length,tested:n,mc:Math.round(mc*10)/10,ga:Math.round(ga*10)/10,gap:Math.round((mc-ga)*10)/10};
+}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+
+// header + cards
+(function(){
+  const a = summary('All');
+  const lede = document.getElementById('lede'); lede.replaceChildren();
+  lede.append('Across all ', a.tests, ' tested grades and courses, ');
+  lede.append(el('b',null,fmt(a.mc,'pct')));
+  lede.append(' of McIntosh tests scored Proficient or Distinguished, compared with ');
+  lede.append(el('b',null,fmt(a.ga,'pct')));
+  lede.append(' statewide for the same grades and courses. Spring 2026 EOG (grades 3-8, Todd Grant and McIntosh County Middle) and full-year EOC (McIntosh County Academy).');
+  const subs=[['ELA','English language arts','grades 3-8 and Lit & Comp II'],['Math','Mathematics','grades 3-8 and Algebra C&C'],['Science','Science','grades 5, 8 and Biology'],['Social Studies','Social studies','grade 8 and US History']];
+  const box=document.getElementById('cards');
+  subs.forEach(([k,label,desc])=>{
+    const s=summary(k); const c=el('div','card subj');
+    c.append(el('div','lab',label), el('div','big',fmt(s.mc,'pct')));
+    const sub=el('div','sub'); sub.append('Georgia '+fmt(s.ga,'pct')+' · '); sub.append(el('span',s.gap>=0?'pos':'neg',fmt(s.gap,'pts')));
+    c.append(sub, el('div','sub',fmt(s.tested,'int')+' students, '+desc));
+    box.append(c);
+  });
+})();
+
+// lists
+function item(ul,r,parts){
+  const li=el('li'); li.append(el('span',null,r.subject+' · '+r.test));
+  const rt=el('span','r'); parts.forEach(p=>rt.append(typeof p==='string'?p:el('span',p.cls,fmt(r[p.f],p.fmt)))); li.append(rt); ul.append(li);
+}
+(function(){
+  const a=document.getElementById('above'), g=document.getElementById('gaps'), u=document.getElementById('gup'), d=document.getElementById('gdown');
+  rows.filter(r=>r.gap>0).sort((x,y)=>y.gap-x.gap).forEach(r=>item(a,r,[{f:'prof_plus',fmt:'pct'},' vs ',{f:'ga_prof_plus',fmt:'pct'},' · ',{f:'gap',fmt:'pts',cls:'pos'}]));
+  rows.filter(r=>r.gap<0).sort((x,y)=>x.gap-y.gap).slice(0,4).forEach(r=>item(g,r,[{f:'prof_plus',fmt:'pct'},' vs ',{f:'ga_prof_plus',fmt:'pct'},' · ',{f:'gap',fmt:'pts',cls:'neg'}]));
+  sortRows(rows.filter(r=>r.sgp_median!=null&&r.sgp_median>50)).forEach(r=>item(u,r,['median SGP ',{f:'sgp_median',cls:'pos'}]));
+  sortRows(rows.filter(r=>r.sgp_median!=null&&r.sgp_median<50)).forEach(r=>item(d,r,['median SGP ',{f:'sgp_median',cls:'neg'}]));
+})();
+
+// generic horizontal bars
+function hbar(box,o){
+  box.replaceChildren();
+  const W=Math.max(260,box.clientWidth||320);
+  const svg=d3.select(box).append('svg').attr('width',W).attr('role','img').attr('aria-label',o.aria);
+  const meas=svg.append('g'); let lw=0;
+  o.rows.forEach(r=>{const t=meas.append('text').attr('class','cat').text(o.cat(r));lw=Math.max(lw,t.node().getComputedTextLength()||o.cat(r).length*6.5);});
+  meas.remove(); lw=Math.ceil(lw)+12;
+  const S=o.series.length, bh=S>2?10:(S>1?12:16), gp=2, pad=S>1?12:8, band=S*bh+(S-1)*gp+pad, top=24;
+  const H=top+o.rows.length*band+6+(o.refLabel?16:0);
+  svg.attr('height',H);
+  const x=d3.scaleLinear().domain(o.domain).range([lw+(o.signed?44:0),W-(o.rightPad||48)]);
+  const ticks=x.ticks(W<440?3:5), bottom=H-(o.refLabel?18:2);
+  svg.append('g').selectAll('line').data(ticks).join('line').attr('class','gl').attr('x1',x).attr('x2',x).attr('y1',top-4).attr('y2',bottom);
+  svg.append('g').selectAll('text').data(ticks).join('text').attr('class','tick').attr('text-anchor','middle').attr('x',x).attr('y',top-10).text(o.tick||(d=>d));
+  if(o.signed) svg.append('line').attr('class','zero').attr('x1',x(0)).attr('x2',x(0)).attr('y1',top-4).attr('y2',bottom);
+  if(o.ref!=null){svg.append('line').attr('class','ref').attr('x1',x(o.ref)).attr('x2',x(o.ref)).attr('y1',top-4).attr('y2',bottom);
+    if(o.refLabel) svg.append('text').attr('class','tick').attr('x',x(o.ref)+4).attr('y',H-4).text(o.refLabel);}
+  const tip=el('div','tip'); tip.hidden=true; box.append(tip);
+  const base=o.signed?0:o.domain[0], f=o.fmt||(v=>fmt(v,'pct'));
+  o.rows.forEach((r,i)=>{
+    const y0=top+i*band+pad/2;
+    svg.append('text').attr('class','cat').attr('x',0).attr('y',y0+(S*bh+(S-1)*gp)/2).attr('dy','0.35em').text(o.cat(r));
+    o.series.forEach((s,j)=>{
+      const v=r[s.field]; if(v==null) return;
+      const y=y0+j*(bh+gp), x0=x(Math.min(base,v)), x1=x(Math.max(base,v));
+      const rect=svg.append('rect').attr('x',x0).attr('y',y).attr('height',bh).attr('width',Math.max(1,x1-x0)).attr('rx',2).attr('fill',o.color?o.color(r,v):s.color);
+      svg.append('text').attr('class','val').attr('y',y+bh/2).attr('dy','0.35em').attr('x',v>=base?x(v)+4:x(v)-4).attr('text-anchor',v>=base?'start':'end').text(f(v));
+      rect.on('pointerenter pointermove',ev=>{tip.textContent=o.cat(r)+' · '+s.label+': '+f(v);tip.hidden=false;const b=box.getBoundingClientRect();
+        tip.style.left=Math.max(0,Math.min(ev.clientX-b.left+12,box.clientWidth-tip.offsetWidth-4))+'px';tip.style.top=(ev.clientY-b.top-34)+'px';}).on('pointerleave',()=>tip.hidden=true);
+    });
+  });
+}
+function stack(box,list){
+  box.replaceChildren();
+  const W=Math.max(260,box.clientWidth||320);
+  const svg=d3.select(box).append('svg').attr('width',W).attr('role','img').attr('aria-label','Share of McIntosh students at each achievement level by test');
+  const meas=svg.append('g'); let lw=0;
+  list.forEach(r=>{const t=meas.append('text').attr('class','cat').text(r.test);lw=Math.max(lw,t.node().getComputedTextLength()||r.test.length*6.5);});
+  meas.remove(); lw=Math.ceil(lw)+12;
+  const segs=[['beginning','Beginning',css('--beg'),0],['developing','Developing',css('--dev'),1],['proficient','Proficient',css('--pro'),0],['distinguished','Distinguished',css('--dis'),0]];
+  const bh=22, band=34, top=24, H=top+list.length*band;
+  svg.attr('height',H);
+  const x=d3.scaleLinear().domain([0,100]).range([lw,W-70]);
+  svg.append('g').selectAll('text').data([0,50,100]).join('text').attr('class','tick').attr('text-anchor','middle').attr('x',x).attr('y',top-10).text(d=>d+'%');
+  const tip=el('div','tip'); tip.hidden=true; box.append(tip);
+  list.forEach((r,i)=>{
+    const y=top+i*band+(band-bh)/2; let acc=0;
+    svg.append('text').attr('class','cat').attr('x',0).attr('y',y+bh/2).attr('dy','0.35em').text(r.test);
+    segs.forEach(([k,l,c,dark])=>{
+      const v=r[k]||0, x0=x(acc), x1=x(acc+v); acc+=v;
+      const rect=svg.append('rect').attr('x',x0).attr('y',y).attr('height',bh).attr('width',Math.max(0,x1-x0-1)).attr('fill',c);
+      if(x1-x0>26) svg.append('text').attr('class','inval'+(dark?' dark':'')).attr('x',(x0+x1)/2).attr('y',y+bh/2).attr('dy','0.35em').attr('text-anchor','middle').text(Math.round(v));
+      rect.on('pointerenter pointermove',ev=>{tip.textContent=r.test+' · '+l+': '+fmt(v,'pct');tip.hidden=false;const b=box.getBoundingClientRect();
+        tip.style.left=Math.max(0,Math.min(ev.clientX-b.left+12,box.clientWidth-tip.offsetWidth-4))+'px';tip.style.top=(ev.clientY-b.top-34)+'px';}).on('pointerleave',()=>tip.hidden=true);
+    });
+    svg.append('text').attr('class','val').attr('x',x(100)+6).attr('y',y+bh/2).attr('dy','0.35em').text(fmt(r.prof_plus,'pct')+' P+');
+  });
+}
+
+function drawAll(){
+  const s=sortRows(rows);
+  const lo=d3.min(s,r=>r.gap), hi=d3.max(s,r=>r.gap);
+  hbar(document.getElementById('c-gap'),{rows:s,aria:'Gap to Georgia by test',cat:r=>r.subject+' · '+short(r),series:[{field:'gap',label:'Gap to Georgia'}],signed:true,
+    domain:[Math.min(-5,lo)*1.05,Math.max(5,hi)*1.15],color:(r,v)=>v>=0?css('--up'):css('--down'),fmt:v=>fmt(v,'pts'),tick:d=>(d>0?'+':'')+d,rightPad:64});
+  const subj=document.getElementById('subj').value, sub=s.filter(r=>r.subject===subj);
+  hbar(document.getElementById('c-compare'),{rows:sub,aria:'McIntosh vs Georgia proficient or above, '+subj,cat:r=>r.test,domain:[0,100],tick:d=>d+'%',
+    series:[{field:'prof_plus',label:'McIntosh',color:css('--mc')},{field:'ga_prof_plus',label:'Georgia',color:css('--ga')}]});
+  stack(document.getElementById('c-levels'),sub);
+  hbar(document.getElementById('c-growth'),{rows:s.filter(r=>r.sgp_median!=null),aria:'Median growth percentile by test',cat:r=>r.subject+' · '+short(r),domain:[0,100],
+    series:[{field:'sgp_median',label:'Median SGP'}],ref:50,refLabel:'State median 50',color:(r,v)=>v>=50?css('--up'):css('--down'),fmt:v=>String(v)});
+  hbar(document.getElementById('c-reading'),{rows:s.filter(r=>r.subject==='ELA'),aria:'Reading on grade level vs ELA proficiency',cat:r=>r.test,domain:[0,100],tick:d=>d+'%',
+    series:[{field:'reading_gl',label:'McIntosh reading on grade level',color:css('--gold')},{field:'ga_reading_gl',label:'Georgia reading on grade level',color:css('--ga')},{field:'prof_plus',label:'McIntosh ELA proficient or above',color:css('--mc')}]});
+}
+(function(){
+  const tb=document.getElementById('tbody');
+  const cols=[['subject'],['test'],['school'],['tested','int'],['beginning','pct'],['developing','pct'],['proficient','pct'],['distinguished','pct'],['prof_plus','pct'],['ga_prof_plus','pct'],['gap','pts'],['reading_gl','pct'],['sgp_median'],['state_rank','rank']];
+  sortRows(rows).forEach(r=>{const tr=el('tr');cols.forEach(([k,f])=>{const v=r[k];const td=el('td',f==='pts'?(v>0?'pos':v<0?'neg':''):null,
+    f==='rank'?v+' of '+r.systems_reporting:(f?fmt(v,f):(v==null?'—':String(v))));tr.append(td);});tb.append(tr);});
+})();
+document.getElementById('subj').addEventListener('change',drawAll);
+let rt; window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(drawAll,150);});
+drawAll();
+</script>
+</body>
+</html>
